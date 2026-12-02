@@ -1,44 +1,73 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificado Verificado</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; text-align: center; }
-        .contenedor { max-width: 850px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .certificado-img { width: 100%; max-width: 750px; border: 1px solid #ddd; border-radius: 5px; }
-        .detalles { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; text-align: left; gap: 20px; }
-        .info { flex: 1; min-width: 280px; font-size: 14px; color: #333; line-height: 1.8; }
-        .badge { background-color: #1e2a78; color: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 250px; }
-        .badge h3 { margin-top: 0; color: #ffd700; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificado Verificado</title>
+  <!-- Librería para crear el PDF automáticamente desde las imágenes -->
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; text-align: center; }
+    .contenedor { max-width: 850px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .certificado-img { width: 100%; max-width: 750px; border: 1px solid #ddd; border-radius: 5px; }
+    .detalles { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; text-align: left; gap: 20px; }
+    .info { flex: 1; min-width: 280px; font-size: 14px; color: #333; line-height: 1.8; }
+    .badge { background-color: #1e2a78; color: white; padding: 20px; border-radius: 8px; flex: 1; min-width: 250px; }
+    .badge h3 { margin-top: 0; color: #ffd700; }
+    .botones { margin-top: 25px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn { background-color: #1e2a78; color: white; padding: 12px 18px; text-decoration: none; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; }
+    .btn-pdf { background-color: #c0392b; }
+    .btn:hover { opacity: 0.9; }
+  </style>
 </head>
 <body>
 
 <div class="contenedor">
-    <!-- Aquí se muestra la imagen de tu certificado -->
-    <img src="certificado-109324.jpg" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
-    <img src="certificado-109325.jpg" alt="Certificado Lado 2" class="certificado-img">
+  <!-- Imágenes del certificado -->
+  <img id="img1" src="certificado-109324.jpg" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
+  <img id="img2" src="certificado-109325.jpg" alt="Certificado Lado 2" class="certificado-img">
 
-
-    <div class="detalles">
-        <!-- Datos de la izquierda -->
-        <div class="info">
-            <p><strong>Institución:</strong> INAFORP</p>
-            <p><strong>Otorgado a:</strong> LUIS ALBERTO ELIAS SOSA</p>
-            <p><strong>Emitido:</strong> Lima, 01 de Diciembre del 2026</p>
-            <p><strong>ID de la credencial:</strong> certificado-109324_1</p>
-        </div>
-
-        <!-- Cuadro de verificación de la derecha -->
-        <div class="badge">
-            <h3>✔ Certificado verificado</h3>
-            <p><strong>LUIS ALBERTO ELIAS SOSA</strong></p>
-            <p style="font-size: 13px;">Este documento es auténtico y ha sido emitido oficialmente.</p>
-        </div>
+  <div class="detalles">
+    <div class="info">
+      <p><strong>Institución:</strong> INAFORP</p>
+      <p><strong>Otorgado a:</strong> LUIS ALBERTO ELIAS SOSA</p>
+      <p><strong>Emitido:</strong> 13 de Junio del 2026</p>
+      <p><strong>ID de la credencial:</strong> certificado-109324_1</p>
     </div>
+
+    <div class="badge">
+      <h3>✓ Certificado verificado</h3>
+      <p><strong>LUIS ALBERTO ELIAS SOSA</strong></p>
+      <p style="font-size: 13px;">Este documento es auténtico y ha sido emitido oficialmente.</p>
+    </div>
+  </div>
+
+  <!-- Botones de descarga -->
+  <div class="botones">
+    <button onclick="descargarPDF()" class="btn btn-pdf">📄 Descargar PDF Completo</button>
+    <a href="certificado-109324.jpg" download="Certificado-Lado1.jpg" class="btn">🖼️ Imagen Lado 1</a>
+    <a href="certificado-109325.jpg" download="Certificado-Lado2.jpg" class="btn">🖼️ Imagen Lado 2</a>
+  </div>
 </div>
+
+<script>
+  function descargarPDF() {
+    const { jsPDF } = window.jspdf;
+    // Crea un PDF horizontal (landscape) tamaño A4
+    const pdf = new jsPDF('l', 'mm', 'a4');
+    const img1 = document.getElementById('img1');
+    const img2 = document.getElementById('img2');
+
+    // Agrega Lado 1 en la primera página (297x210 mm es A4 horizontal)
+    pdf.addImage(img1, 'JPEG', 10, 10, 277, 190);
+    // Agrega segunda página y coloca Lado 2
+    pdf.addPage();
+    pdf.addImage(img2, 'JPEG', 10, 10, 277, 190);
+
+    pdf.save('Certificado-Luis-Alberto-Elias.pdf');
+  }
+</script>
 
 </body>
 </html>
+
