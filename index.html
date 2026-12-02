@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certificado Verificado</title>
-  <!-- Librería para crear el PDF automáticamente desde las imágenes -->
   <script src="https://cloudflare.com"></script>
   <style>
     body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; text-align: center; }
@@ -23,7 +22,6 @@
 <body>
 
 <div class="contenedor">
-  <!-- Imágenes del certificado -->
   <img id="img1" src="certificado-109324.jpg" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
   <img id="img2" src="certificado-109325.jpg" alt="Certificado Lado 2" class="certificado-img">
 
@@ -31,7 +29,7 @@
     <div class="info">
       <p><strong>Institución:</strong> INAFORP</p>
       <p><strong>Otorgado a:</strong> LUIS ALBERTO ELIAS SOSA</p>
-      <p><strong>Emitido:</strong> 13 de Junio del 2026</p>
+      <p><strong>Emitido:</strong> Lima, 01 de Diciembre del 2026</p>
       <p><strong>ID de la credencial:</strong> certificado-109324_1</p>
     </div>
 
@@ -42,7 +40,6 @@
     </div>
   </div>
 
-  <!-- Botones de descarga -->
   <div class="botones">
     <button onclick="descargarPDF()" class="btn btn-pdf">📄 Descargar PDF Completo</button>
     <a href="certificado-109324.jpg" download="Certificado-Lado1.jpg" class="btn">🖼️ Imagen Lado 1</a>
@@ -53,14 +50,11 @@
 <script>
   function descargarPDF() {
     const { jsPDF } = window.jspdf;
-    // Crea un PDF horizontal (landscape) tamaño A4
     const pdf = new jsPDF('l', 'mm', 'a4');
     const img1 = document.getElementById('img1');
     const img2 = document.getElementById('img2');
 
-    // Agrega Lado 1 en la primera página (297x210 mm es A4 horizontal)
     pdf.addImage(img1, 'JPEG', 10, 10, 277, 190);
-    // Agrega segunda página y coloca Lado 2
     pdf.addPage();
     pdf.addImage(img2, 'JPEG', 10, 10, 277, 190);
 
@@ -70,4 +64,3 @@
 
 </body>
 </html>
-
