@@ -7,6 +7,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; text-align: center; }
+    .encabezado { background-color: white; padding: 15px 30px; border-bottom: 1px solid #e0e0e0; text-align: left; margin: -20px -20px 25px -20px; }
+    .encabezado img { height: 45px; width: auto; }
     .contenedor { max-width: 850px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
     .certificado-img { width: 100%; max-width: 750px; border: 1px solid #ddd; border-radius: 5px; }
     .detalles { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; text-align: left; gap: 20px; }
@@ -20,7 +22,9 @@
   </style>
 </head>
 <body>
-
+<header class="encabezado">
+<img src="logo-inaforp.png" alt="Logo INAFORP">
+</header>
 <div class="contenedor">
   <img id="img1" src="certificado-109324.jpg" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
   <img id="img2" src="certificado-109325.jpg" alt="Certificado Lado 2" class="certificado-img">
